@@ -1,0 +1,27 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+BUILD="${1:-$PWD/build}"
+mkdir -p "$BUILD"
+BUILD="$(cd "$BUILD" && pwd -P)"
+APP="$BUILD/声部.app"
+CONTENTS="$APP/Contents"
+MAC="$CONTENTS/MacOS"
+RSRC="$CONTENTS/Resources"
+mkdir -p "$MAC" "$RSRC/ChromeWindows" "$BUILD/cache"
+TARGET="$(uname -m)-apple-macosx14.2"
+FLAGS=(-swift-version 5 -target "$TARGET" -module-cache-path "$BUILD/cache")
+if [[ "${DEBUG:-0}" == 1 ]]; then FLAGS+=(-Onone); else FLAGS+=(-O -whole-module-optimization); fi
+clang -target "$TARGET" -std=c11 -O2 -Wall -c AudioBridge.c -o "$BUILD/AudioBridge.o"
+swiftc "${FLAGS[@]}" -import-objc-header AudioBridge.h Sources/*.swift Shared/*.swift "$BUILD/AudioBridge.o" -framework CoreAudio -framework AppKit -framework SwiftUI -framework ServiceManagement -o "$MAC/Shengbu"
+swiftc "${FLAGS[@]}" Shared/*.swift ChromeHost/main.swift -o "$MAC/ShengbuChromeHost"
+cp Info.plist "$CONTENTS/Info.plist"
+cp ChromeWindows/* "$RSRC/ChromeWindows/"
+swiftc -target "$TARGET" -module-cache-path "$BUILD/cache" Tools/Icon.swift -o "$BUILD/create-icon"
+"$BUILD/create-icon" "$BUILD/Shengbu.iconset"
+iconutil -c icns "$BUILD/Shengbu.iconset" -o "$RSRC/Shengbu.icns"
+plutil -lint "$CONTENTS/Info.plist"
+codesign --force --sign - --timestamp=none --options runtime "$MAC/ShengbuChromeHost"
+codesign --force --sign - --timestamp=none --options runtime --entitlements Entitlements.plist "$APP"
+codesign --verify --deep --strict --verbose=2 "$APP"
+echo "$APP"

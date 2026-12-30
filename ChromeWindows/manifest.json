@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "声部 · Chrome 窗口音量",
+  "description": "从 Mac 菜单栏按窗口调整网页视频和音频的音量。仅与本机的声部应用通信。",
+  "version": "1.0.0",
+  "minimum_chrome_version": "105",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs1f5aH1g7jiuf0Ie9ob6vuumFUBiJ/wpTAOXXncpcLF5vkENT40VNUfcOKYVntVfCxIjCqLJMUHWf9qi860GQFpcp7EoImOcVVj+j49akavWdM0jzw2YcTQ+3tl49U+JsGScAJyOcesL1e32XbpGcM39KWw4QWXmStfFvsdM3zmWF66JqSa1n5MZpTFy0d0I52PnAe1Ele1nLXI1gJwbUmuVSOZr5kxIckNal/TsG3xVLA2e4dWX6PhBWdd4B1qsHDUjlu3wlH4M8HxA/PtQ82h6l3XAWi9omIuJaWfJCVbMI8uyBUZOg2N2oK7IX+kFDHU/8E7ZjFbiEPkal36bXQIDAQAB",
+  "incognito": "not_allowed",
+  "permissions": ["nativeMessaging", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "all_frames": true,
+    "run_at": "document_start",
+    "js": ["media.js"]
+  }]
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>声部</string>
+	<key>CFBundleExecutable</key>
+	<string>Shengbu</string>
+	<key>CFBundleIconFile</key>
+	<string>Shengbu</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.shengbu.mixer</string>
+	<key>CFBundleName</key>
+	<string>声部</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.1</string>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.2</string>
+	<key>LSMultipleInstancesProhibited</key>
+	<true/>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>声部需要读取 QuickTime 影片窗口名称和播放状态，并根据你的操作分别调节音量。</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>声部需要接收所选应用的声音，在本机实时调整音量后播放。不会保存录音，也不会上传。</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>

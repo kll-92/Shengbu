@@ -1,0 +1,14 @@
+/build/
+/work/
+/.build/
+.DS_Store
+**/xcuserdata/
+*.xcuserstate
+*.dSYM/
+*.app/
+*.zip
+*.p12
+*.p8
+*.pem
+.env
+.env.*
