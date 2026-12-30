@@ -3,12 +3,26 @@
   <h1>声部 · Shengbu</h1>
   <p>在 Mac 菜单栏分别调节每个应用的音量，系统总音量保持不变。</p>
   <p><strong>Apple Silicon · macOS 14.2 及以上</strong></p>
-  <p><a href="https://github.com/kll-92/Shengbu/releases/download/v1.0.1/Shengbu-1.0.1-macOS-arm64.zip"><strong>下载 v1.0.1</strong></a>　·　<a href="https://github.com/kll-92/Shengbu/releases">版本记录</a>　·　<a href="#安装与使用">安装与使用</a></p>
+  <p><a href="#终端一键安装"><strong>终端一键安装</strong></a>　·　<a href="https://github.com/kll-92/Shengbu/releases/download/v1.0.1/Shengbu-1.0.1-macOS-arm64.zip"><strong>下载 v1.0.1</strong></a>　·　<a href="https://github.com/kll-92/Shengbu/releases">版本记录</a>　·　<a href="#安装与使用">安装与使用</a></p>
   <img src="docs/panel.png" width="400" alt="声部菜单栏面板，音乐设为 30%，Safari 浏览器设为 75%，QuickTime Player 静音">
   <p><sub>使用声部的界面代码和示例音量渲染。实际背景随桌面和系统外观变化。</sub></p>
 </div>
 
 一边听歌一边看教程时，可以把音乐调到 30%，让浏览器保持原音量。只想临时关闭某个应用的声音，点一下它的图标就能静音，再点一次恢复之前的音量。
+
+## 终端一键安装
+
+在 Apple 芯片 Mac 上打开「终端」，复制下面一行并按回车。要求 macOS 14.2 及以上，无需 `sudo`、Homebrew 或 Xcode。
+
+```bash
+(set -o pipefail && /usr/bin/curl -qfsSL https://raw.githubusercontent.com/kll-92/Shengbu/main/install.sh | /bin/bash)
+```
+
+[安装脚本](install.sh)会下载 v1.0.1，核对 SHA-256、应用标识、版本和签名，安装到 `~/Applications/声部.app` 后自动打开。点击菜单栏的三根滑杆即可调音。首次调整正在播放的应用时，请按 macOS 提示允许系统录音。
+
+- **重复安装**　若已安装同一份应用，脚本会直接打开它，保留现有设置。也会识别手动安装在 `/Applications` 的相同版本。
+- **更新旧版**　如果旧版正在运行，请先右键点顶栏图标并选择「退出声部」。更新个人应用目录中的旧版时会保留备份并打印位置。脚本不会覆盖其他应用、不同的同版本构建或更高版本。
+- **安装前检查**　该命令会执行本仓库的脚本。可以先阅读[脚本全文](install.sh)或选择[手动安装](#安装与使用)。应用采用本地临时签名，尚未经过 Apple 公证。脚本不更改系统安全设置，也不会自动授予权限。
 
 ## 能调哪些声音
 
@@ -34,6 +48,8 @@
 当前下载包未包含 Intel（x86_64）架构。构建脚本按当前机器的架构编译，Intel Mac 上的构建和运行尚未验证。
 
 ## 安装与使用
+
+如果已经通过终端安装，从第 2 步开始。
 
 1. 在 [Releases](https://github.com/kll-92/Shengbu/releases/latest) 下载 `Shengbu-1.0.1-macOS-arm64.zip`，解压后把 `声部.app` 移到「应用程序」。
 2. 打开声部，点击屏幕顶部菜单栏里的三根竖向滑杆。声部不占用程序坞图标。
@@ -95,5 +111,7 @@ open "build/声部.app"
 ```
 
 运行 `./test.sh` 可检查音频增益、静音还原、进程变更、输出设备切换、QuickTime 模拟事件和 Chrome 原生消息传输。安装 Node.js 后还会运行模拟网页测试。若已启用 Chrome 分窗，请先退出声部，避免占用测试所需的本机消息端口。
+
+要单独测试安装流程，先下载发布页的应用 ZIP，再执行 `./Tests/InstallTests.sh "$HOME/Downloads/Shengbu-1.0.1-macOS-arm64.zip"`。测试在临时个人目录中进行，模拟下载和启动，不替换现有应用。
 
 这些自动化测试不会申请录音权限或安装扩展。真实应用的播放效果、QuickTime 授权和 Chrome 网页兼容性仍需在相应环境中验证。
